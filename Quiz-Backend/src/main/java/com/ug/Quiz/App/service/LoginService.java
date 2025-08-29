@@ -46,12 +46,17 @@ public class LoginService {
         }
     }
     public List<Question> getQuestion(){
+
         return questionRepo.findAll();
     }
-    public void addQuestion(){
-        Question q1= new Question("2+3","5", Arrays.asList("1","2","5","6"));
-        questionRepo.save(q1);
+    public void addQuestion(Question question){
+        questionRepo.save(question);
+       // Question q1= new Question("2+3","5", Arrays.asList("1","2","5","6"));
+        //questionRepo.save(q1);
     }
 
 
+    public void addAllQuestions(List<Question> questions) {
+        questionRepo.saveAll(questions);
+    }
 }

@@ -1,33 +1,26 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
-function Navbar({ darkMode, setDarkMode }) {
-  const navigate = useNavigate();
-
-  // Navbar.js
-const handleLogout = () => {
-  localStorage.removeItem("isLoggedIn");
-  alert("Logged out successfully");
-  navigate("/");
-};
-
-
+const Navbar = ({ onLogout, isLoggedIn }) => {
   return (
-    <nav className={`navbar navbar-expand-lg ${darkMode ? 'navbar-dark bg-dark' : 'navbar-light bg-light'}`}>
+    <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
       <div className="container-fluid">
-        <Link className="navbar-brand" to="/">Quiz App</Link>
-        <div className="d-flex gap-2">
-          <Link className="btn btn-outline-primary" to="/">Login</Link>
-          <Link className="btn btn-outline-success" to="/register">Register</Link>
-          <Link className="btn btn-outline-warning" to="/quiz">Quiz</Link>
-          <button className="btn btn-outline-danger" onClick={handleLogout}>Logout</button>
-          <button className="btn btn-outline-secondary" onClick={() => setDarkMode(!darkMode)}>
-            {darkMode ? "☀ Light" : "🌙 Dark"}
-          </button>
+        <Link className="navbar-brand fw-bold" to="/">Quiz App</Link>
+        <div className="d-flex">
+          {isLoggedIn ? (
+            <button className="btn btn-danger btn-sm" onClick={onLogout}>
+              <i className="bi bi-box-arrow-right"></i> Logout
+            </button>
+          ) : (
+            <>
+              <Link className="btn btn-light btn-sm mx-2" to="/login">Login</Link>
+              <Link className="btn btn-success btn-sm" to="/register">Register</Link>
+            </>
+          )}
         </div>
       </div>
     </nav>
   );
-}
+};
 
 export default Navbar;

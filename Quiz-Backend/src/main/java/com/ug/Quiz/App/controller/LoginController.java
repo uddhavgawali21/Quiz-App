@@ -33,9 +33,14 @@ public class LoginController {
         return service.getQuestion();
 
     }
-    @GetMapping("/add")
-    public void addQuestion(){
-         service.addQuestion();
+    @PostMapping("/add")
+    public void addQuestion(@RequestBody Question question){
+
+        service.addQuestion(question);
+    }
+    @PostMapping("/addAll")
+    public void addAllQuestion(@RequestBody List<Question> questions){
+        service.addAllQuestions(questions);
     }
 
 
